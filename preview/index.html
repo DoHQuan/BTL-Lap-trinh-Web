@@ -4,24 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Photo Sharing · Đỗ Hà Quân</title>
-  <link rel="stylesheet" href="/static/css/main.10d9fb31.css">
+  <link rel="stylesheet" href="/static/css/main.d03f34a7.css">
   <style>
-    .auth-login h2::after {
-      content: "Tài khoản mẫu: demo  /  Mật khẩu: demo123";
-      display: block;
-      margin-top: 12px;
-      font-size: 14px;
-      font-weight: 500;
-      line-height: 1.6;
-      color: #245593;
-    }
-    .auth-login::after {
-      content: "Dữ liệu dùng thử chỉ lưu trong phiên StackBlitz.";
-      display: block;
-      font-size: 13px;
-      color: #54657b;
-      margin-top: 16px;
-    }
     .main-grid-item { height: auto; min-height: 100px; overflow-wrap: anywhere; }
     .main-grid-item img { max-height: 65vh; object-fit: contain; }
     .main-grid-item .MuiCard-root { padding: 14px; margin-bottom: 16px; }
@@ -34,7 +18,26 @@
       .main-grid-item:has(nav) { max-height: 160px; overflow: auto; }
     }
   </style>
-  <script defer src="/static/js/main.d4b04485.js"></script>
+  <style id="auth-styles"></style>
+  <script>
+    // The rest of this preview is prebuilt. Read the editable CSS without resetting form fields.
+    const authStyles = document.getElementById("auth-styles");
+    async function refreshAuthStyles() {
+      try {
+        if (document.hidden || !document.querySelector(".auth-panel")) return;
+        const response = await fetch("/src/components/LoginRegister/styles.css", { cache: "no-store" });
+        if (!response.ok) return;
+        const css = await response.text();
+        if (css !== authStyles.textContent) authStyles.textContent = css;
+      } catch {
+        // A preview restart can interrupt a request.
+      } finally {
+        setTimeout(refreshAuthStyles, 1200);
+      }
+    }
+    window.addEventListener("load", refreshAuthStyles);
+  </script>
+  <script defer src="/static/js/main.3fa58801.js"></script>
 </head>
 <body><div id="root"></div></body>
 </html>

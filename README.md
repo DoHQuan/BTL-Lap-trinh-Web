@@ -6,6 +6,8 @@
 
 Trong **Preview**, đăng nhập bằng **demo** với mật khẩu **demo123**. Chọn **Xem ảnh** để bình luận hoặc **Add Photo** để đăng ảnh. Chọn **Logout** rồi **Register Me** để thử tạo tài khoản mới. Chỉ dùng dữ liệu thử nghiệm.
 
+Để chỉnh giao diện đăng nhập và đăng ký, mở `src/components/LoginRegister/styles.css`. Khi hai form đang hiển thị, Preview tự đọc lại file CSS sau khi bạn lưu. Các thay đổi trong JSX cần build lại.
+
 Bản StackBlitz mở giao diện React đã build từ thư mục `src`. Lệnh `node preview/server.cjs` khởi chạy API Node.js với 6 người dùng và 12 ảnh mẫu. Dữ liệu mới được giữ trong bộ nhớ và mất khi server khởi động lại. Bản thử dùng PBKDF2 và không cần thông tin đăng nhập MongoDB.
 
 Mã nguồn đầy đủ của backend Express, MongoDB và Argon2id nằm trong thư mục `server`. Hướng dẫn chạy bản đầy đủ trên máy ở bên dưới.

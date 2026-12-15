@@ -81,12 +81,18 @@ export default function LoginRegister({ onLogin }) {
     <main className="auth-panel">
       <form aria-labelledby="login-heading" onSubmit={handleLogin} className="auth-login">
         <h2 id="login-heading">Đăng nhập</h2>
-        <label htmlFor="login-name">Tên đăng nhập</label>
-        <input id="login-name" name="login_name" autoComplete="username"
-          value={loginName} onChange={event => setLoginName(event.target.value)} required />
-        <label htmlFor="login-password">Mật khẩu</label>
-        <input id="login-password" name="password" type="password"
-          autoComplete="current-password" ref={loginPassword} required />
+        <div className="auth-fields">
+          <div className="auth-field">
+            <label htmlFor="login-name">Tên đăng nhập</label>{" "}
+            <input id="login-name" name="login_name" autoComplete="username" required
+              value={loginName} onChange={event => setLoginName(event.target.value)} />
+          </div>
+          <div className="auth-field">
+            <label htmlFor="login-password">Mật khẩu</label>{" "}
+            <input id="login-password" name="password" type="password" autoComplete="current-password"
+              ref={loginPassword} required />
+          </div>
+        </div>
         {loginError && <p role="alert">{loginError}</p>}
         <button type="submit" disabled={!!pending}>
           {pending === "login" ? "Đang đăng nhập…" : "Login"}
@@ -97,30 +103,38 @@ export default function LoginRegister({ onLogin }) {
         <h2 id="register-heading">Tạo tài khoản</h2>
         <p className="auth-hint">Các trường có dấu * là bắt buộc.</p>
         <div className="auth-fields">
-          <label className="auth-wide">Tên đăng nhập *
-            <input name="login_name" autoComplete="username" required />
-          </label>
-          <label>Họ *
-            <input name="last_name" autoComplete="family-name" required />
-          </label>
-          <label>Tên *
-            <input name="first_name" autoComplete="given-name" required />
-          </label>
-          <label>Mật khẩu *
-            <input name="password" type="password" autoComplete="new-password" required />
-          </label>
-          <label>Nhập lại mật khẩu *
-            <input name="confirmPassword" type="password" autoComplete="new-password" required />
-          </label>
-          <label>Địa chỉ
-            <input name="location" autoComplete="address-level2" />
-          </label>
-          <label>Nghề nghiệp
-            <input name="occupation" autoComplete="organization-title" />
-          </label>
-          <label className="auth-wide">Giới thiệu bản thân
-            <textarea name="description" rows="2" />
-          </label>
+          <div className="auth-field">
+            <label htmlFor="register-login_name">Tên đăng nhập *</label>{" "}
+            <input id="register-login_name" name="login_name" autoComplete="username" required />
+          </div>
+          <div className="auth-field">
+            <label htmlFor="register-last_name">Họ *</label>{" "}
+            <input id="register-last_name" name="last_name" autoComplete="family-name" required />
+          </div>
+          <div className="auth-field">
+            <label htmlFor="register-first_name">Tên *</label>{" "}
+            <input id="register-first_name" name="first_name" autoComplete="given-name" required />
+          </div>
+          <div className="auth-field">
+            <label htmlFor="register-password">Mật khẩu *</label>{" "}
+            <input id="register-password" name="password" type="password" autoComplete="new-password" required />
+          </div>
+          <div className="auth-field">
+            <label htmlFor="register-confirmPassword">Nhập lại mật khẩu *</label>{" "}
+            <input id="register-confirmPassword" name="confirmPassword" type="password" autoComplete="new-password" required />
+          </div>
+          <div className="auth-field">
+            <label htmlFor="register-location">Địa chỉ</label>{" "}
+            <input id="register-location" name="location" autoComplete="address-level2" />
+          </div>
+          <div className="auth-field">
+            <label htmlFor="register-occupation">Nghề nghiệp</label>{" "}
+            <input id="register-occupation" name="occupation" autoComplete="organization-title" />
+          </div>
+          <div className="auth-field">
+            <label htmlFor="register-description">Giới thiệu bản thân</label>{" "}
+            <textarea id="register-description" name="description" rows="2" />
+          </div>
         </div>
         {registerError && <p role="alert">{registerError}</p>}
         {success && <p role="status">{success}</p>}

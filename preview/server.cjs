@@ -37,6 +37,10 @@ async function serve(req, res) {
     res.end(type === "application/json" ? JSON.stringify(data) : data);
   }
   const fail = (status, message) => reply(status, { message });
+  if (get && route === "/src/components/LoginRegister/styles.css") {
+    const css = path.join(__dirname, "..", "src/components/LoginRegister/styles.css");
+    return reply(200, fs.existsSync(css) ? fs.readFileSync(css) : "", "text/css; charset=utf-8");
+  }
   if (get && /^\/static\/(js|css)\/[\w.-]+\.(js|css)$/.test(route)) {
     const asset = path.join(__dirname, route);
     if (!fs.existsSync(asset)) return fail(404, "Không tìm thấy file.");
