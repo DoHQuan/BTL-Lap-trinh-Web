@@ -1,3 +1,17 @@
+# Photo Sharing · Đỗ Hà Quân
+
+[Mở trên StackBlitz](https://stackblitz.com/github/DoHQuan/BTL-Lap-trinh-Web/tree/stackblitz?file=README.md) · [Mã nguồn MERN trên GitHub](https://github.com/DoHQuan/BTL-Lap-trinh-Web/tree/main)
+
+## Dùng thử ngay
+
+Trong **Preview**, đăng nhập bằng **demo** với mật khẩu **demo123**. Chọn **Xem ảnh** để bình luận hoặc **Add Photo** để đăng ảnh. Chọn **Logout** rồi **Register Me** để thử tạo tài khoản mới. Chỉ dùng dữ liệu thử nghiệm.
+
+Bản StackBlitz mở giao diện React đã build từ thư mục `src`. Lệnh `node preview/server.cjs` khởi chạy API Node.js với 6 người dùng và 12 ảnh mẫu. Dữ liệu mới được giữ trong bộ nhớ và mất khi server khởi động lại. Bản thử dùng PBKDF2 và không cần thông tin đăng nhập MongoDB.
+
+Mã nguồn đầy đủ của backend Express, MongoDB và Argon2id nằm trong thư mục `server`. Hướng dẫn chạy bản đầy đủ trên máy ở bên dưới.
+
+---
+
 # Photo Sharing • Bài tập lớn Lập trình Web
 
 Ứng dụng React và Express cho phép đăng ký, đăng nhập, xem ảnh, đăng ảnh và bình luận. Backend dùng MongoDB và lưu file ảnh trong `server/images`.
