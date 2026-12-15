@@ -1,3 +1,35 @@
+# Photo Sharing • Bài tập lớn Lập trình Web
+
+Ứng dụng React và Express cho phép đăng ký, đăng nhập, xem ảnh, đăng ảnh và bình luận. Backend dùng MongoDB và lưu file ảnh trong `server/images`.
+
+## Chạy dự án trên máy
+
+Dùng Node.js 24, npm và một cơ sở dữ liệu MongoDB riêng. Mở hai terminal tại thư mục gốc của kho.
+
+**Terminal 1 — Backend**
+
+```powershell
+cd server
+npm install
+Copy-Item .env.example .env
+node -p "require('node:crypto').randomBytes(32).toString('hex')"
+```
+
+Khi thiết lập lần đầu, điền chuỗi kết nối MongoDB vào `DB_URL` và kết quả lệnh cuối vào `SESSION_SECRET` trong `server/.env`. Giữ kín file này. Chạy `npm start` tại `server` để mở API ở cổng 8081.
+
+**Terminal 2 — Frontend**
+
+```powershell
+npm install
+npm start
+```
+
+Mở [localhost:3000](http://localhost:3000), chọn **Register Me** để tạo tài khoản rồi đăng nhập. Dùng **Add Photo** để tải ảnh JPEG, PNG hoặc WebP lên.
+
+**Lưu ý về dữ liệu mẫu** — Script `server/db/dbLoad.js` xóa dữ liệu người dùng, ảnh và bình luận trước khi nạp mẫu. Chỉ chạy trên cơ sở dữ liệu thử nghiệm có thể xóa. Tài khoản mẫu chưa có mật khẩu, hãy đăng ký tài khoản mới để đăng nhập.
+
+---
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).

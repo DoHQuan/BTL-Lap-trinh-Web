@@ -24,3 +24,23 @@ yarn-error.log*
 
 # IDE
 .idea/
+
+# Local settings, server dependencies and uploaded photos
+.env
+.env.*
+!.env.example
+/server/node_modules/
+/server/coverage/
+/server/images/*
+!/server/images/kenobi1.jpg
+!/server/images/kenobi2.jpg
+!/server/images/kenobi3.jpg
+!/server/images/kenobi4.jpg
+!/server/images/ludgate1.jpg
+!/server/images/malcolm1.jpg
+!/server/images/malcolm2.jpg
+!/server/images/ouster.jpg
+!/server/images/ripley1.jpg
+!/server/images/ripley2.jpg
+!/server/images/took1.jpg
+!/server/images/took2.jpg
